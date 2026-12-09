@@ -26,7 +26,7 @@ export type ColorWord = "red" | "green" | "yellow" | "blue" | "orange";
 /** لون كل كلمة، من متغيرات التصميم */
 export const COLOR_SWATCH: Record<ColorWord, string> = {
   red: "var(--berry-500)",
-  green: "var(--olive-500)",
+  green: "var(--green-500)",
   yellow: "var(--yellow-500)",
   blue: "var(--sky-300)",
   orange: "var(--orange-500)",
