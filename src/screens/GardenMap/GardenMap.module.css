@@ -128,18 +128,25 @@
 
 .companion {
   position: absolute;
-  width: 17cqw;
+  width: 14cqw;
+  translate: -50% -100%;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* الفقاعة عيسار الرفيق، زي K1 بفيجما */
+/* الفقاعة جنب راس الرفيق، عالجهة الفاضية من السما */
 .bubble {
   position: absolute;
   top: 0;
   right: 92%;
   width: max-content;
+  max-width: 30cqw;
+}
+
+.companion[data-bubble="end"] .bubble {
+  right: auto;
+  left: 92%;
 }
 
 .companionButton {

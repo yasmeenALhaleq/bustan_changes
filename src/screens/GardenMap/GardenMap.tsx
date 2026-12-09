@@ -48,10 +48,13 @@ export function GardenMap({ companion, progress, onOpenLesson, onOpenStickers, o
     LESSONS.findIndex((l) => states[l.id] === "open"),
   );
   const [cx, cy] = SPOTS[openIndex];
+  /** الرفيق واقف فوق الدرس المفتوح، والفقاعة عالجهة الفاضية (بعيد عن الشمس والدروس) */
+  const bubbleSide = cx > W / 2 ? "start" : "end";
+  const intro = states.colors === "done" ? LINES.mapNext : LINES.mapIntro;
 
   useEffect(() => {
-    void speak(LINES.mapIntro);
-  }, [speak]);
+    void speak(intro);
+  }, [speak, intro]);
 
   function tap(id: LessonId) {
     const lesson = LESSONS.find((l) => l.id === id)!;
@@ -126,9 +129,9 @@ export function GardenMap({ companion, progress, onOpenLesson, onOpenStickers, o
           })}
         </ol>
 
-        <div className={styles.companion} style={{ left: pct(cx + 30, W), top: pct(cy - 240, H) }}>
+        <div className={styles.companion} data-bubble={bubbleSide} style={{ left: pct(cx, W), top: pct(cy - 80, H) }}>
           {caption && <SpeechBubble className={styles.bubble}>{lineText(caption)}</SpeechBubble>}
-          <button type="button" className={styles.companionButton} onClick={() => void speak(LINES.mapIntro)} aria-label="اسمع كمان مرة">
+          <button type="button" className={styles.companionButton} onClick={() => void speak(intro)} aria-label="اسمع كمان مرة">
             <Character name={companion} talking={talking} />
           </button>
         </div>

@@ -29,7 +29,7 @@ export const COLOR_SWATCH: Record<ColorWord, string> = {
   green: "var(--olive-500)",
   yellow: "var(--sun-400)",
   blue: "var(--sky-300)",
-  orange: "var(--earth-500)",
+  orange: "var(--orange-500)",
 };
 
 const EN: Record<ColorWord, string> = {
@@ -64,6 +64,7 @@ export const LINES = {
     segments: [ar(`أهلًا! أنا ${name}. تعال نتعلّم الإنجليزي سوا!`)],
   }),
   mapIntro: { id: "map-intro", segments: [ar("هاد بستاننا! يلا على درس الألوان.")] } as Line,
+  mapNext: { id: "map-next", segments: [ar("برافو! خلّصت درس الألوان. الدرس الجاي بيجهز قريب!")] } as Line,
   mapLocked: { id: "map-locked", segments: [ar("هاد الدرس لسا مسكّر. خلّص اللي قبله أول.")] } as Line,
   mapSoon: { id: "map-soon", segments: [ar("هاد الدرس بيجهز قريب!")] } as Line,
   balloonsIntro: { id: "colors-intro", segments: [ar("اليوم رح نتعلّم الألوان! المس البالونات واسمع ألوانها.")] } as Line,

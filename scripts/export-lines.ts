@@ -9,6 +9,7 @@ const colors = COLOR_ROUNDS.map((r) => r.target);
 
 const shared = [
   LINES.mapIntro,
+  LINES.mapNext,
   LINES.mapLocked,
   LINES.mapSoon,
   LINES.balloonsIntro,
