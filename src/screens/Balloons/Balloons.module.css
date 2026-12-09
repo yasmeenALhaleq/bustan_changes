@@ -105,12 +105,6 @@
   filter: drop-shadow(0 6px 0 rgb(43 42 38 / 0.12));
 }
 
-/* الأزرق قريب من لون السما: إطار أبيض بيبيّنه */
-.balloon[data-color="blue"] ellipse:first-of-type {
-  stroke: var(--paper-50);
-  stroke-width: 5;
-}
-
 .string {
   fill: none;
   stroke: var(--ink-900);
