@@ -1,0 +1,190 @@
+.screen {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--paper-50);
+  overflow: hidden;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: var(--touch-kid) 1fr var(--touch-kid);
+  align-items: center;
+}
+
+.iconButton,
+.replay {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}
+
+.iconButton {
+  width: var(--touch-kid);
+  height: var(--touch-kid);
+  background: var(--paper-50);
+  outline: 2px solid var(--sand-200);
+}
+
+.iconButton:focus-visible,
+.replay:focus-visible,
+.card:focus-visible {
+  outline: 4px solid var(--olive-700);
+  outline-offset: 4px;
+}
+
+.spacer {
+  width: var(--touch-kid);
+}
+
+.progress {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 20px;
+  list-style: none;
+  border-radius: 999px;
+  background: var(--paper-50);
+  box-shadow: var(--shadow-soft);
+}
+
+.progress li {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sand-200);
+}
+
+.progress li[data-state="done"] {
+  background: var(--olive-500);
+}
+
+.progress li[data-state="now"] {
+  width: 28px;
+  height: 28px;
+  background: var(--sun-400);
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.replay {
+  width: 96px;
+  height: 96px;
+  background: var(--sun-400);
+}
+
+.word {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 5vw, 56px);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: clamp(16px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  width: clamp(140px, 17vw, 220px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 4px solid var(--sand-200);
+  border-radius: 36px;
+  background: var(--paper-50);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 150ms ease-out, opacity 200ms ease-out, border-color 150ms ease-out;
+}
+
+.card:active {
+  transform: scale(0.96);
+}
+
+.card[data-state="correct"] {
+  border: 8px solid var(--olive-500);
+  animation: bounce 400ms ease-out;
+}
+
+.card[data-state="hint"] {
+  border: 8px solid var(--sun-400);
+  animation: glow 1s ease-in-out infinite alternate;
+}
+
+/* اللي جرّبه وطلع مش هو: بيبهت بس، بدون أحمر */
+.card[data-state="tried"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cards[data-revealed] .card[data-state="default"] {
+  opacity: 0.45;
+}
+
+.swatch {
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.badge {
+  position: absolute;
+  top: -14px;
+  inset-inline-end: -14px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--olive-500);
+}
+
+/* الرفيق تحت عاليسار والفقاعة جنبه، زي K4 بفيجما */
+.companion {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 200px;
+}
+
+.character {
+  width: 180px;
+  flex: none;
+  margin-inline: 0;
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glow {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none !important; transition: none; }
+}

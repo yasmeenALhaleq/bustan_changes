@@ -1,0 +1,22 @@
+.bubble {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 32px;
+  background: var(--paper-50);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.6vw, 28px);
+  color: var(--ink-900);
+  max-width: 22ch;
+  text-align: center;
+  animation: pop 220ms ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble { animation: none; }
+}

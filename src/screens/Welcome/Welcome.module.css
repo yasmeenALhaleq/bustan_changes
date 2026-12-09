@@ -1,0 +1,71 @@
+.screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4) var(--space-3);
+  background: linear-gradient(180deg, var(--paper-50) 0%, var(--sand-200) 100%);
+}
+
+.card {
+  width: min(100%, 520px);
+  padding-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(28px, 6vw, 40px);
+  color: var(--olive-700);
+}
+
+.lead {
+  margin: 0;
+  max-width: 32ch;
+}
+
+.start {
+  min-height: var(--touch-min);
+  min-width: 200px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: 999px;
+  background: var(--olive-500);
+  color: var(--paper-50);
+  font: inherit;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+
+.start:hover {
+  background: var(--olive-700);
+}
+
+.start:active {
+  transform: scale(0.97);
+}
+
+.start:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 3px;
+}
+
+/* الفقاعة فوق الشخصية بدون ما تزيح باقي الشاشة */
+.hero {
+  position: relative;
+  width: min(100%, 300px);
+}
+
+
+.bubble {
+  position: absolute;
+  bottom: 88%;
+  inset-inline-start: 50%;
+  translate: 50% 0;
+  width: max-content;
+  z-index: 1;
+}

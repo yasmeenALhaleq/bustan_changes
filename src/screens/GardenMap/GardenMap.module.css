@@ -1,0 +1,192 @@
+.screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--sky-300) 45%, var(--paper-50));
+  overflow: hidden;
+}
+
+/* المسرح بنفس نسبة شاشة فيجما، وكل شي جواه بالنسب */
+.stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 1194 / 834));
+  aspect-ratio: 1194 / 834;
+  container-type: inline-size;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.title {
+  position: absolute;
+  top: 4%;
+  inset-inline: 0;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(24px, 3.4cqw, 40px);
+  color: var(--olive-700);
+}
+
+.stickers {
+  position: absolute;
+  top: 4%;
+  inset-inline-start: 2.7%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  min-height: var(--touch-kid);
+  border: 0;
+  background: var(--paper-50);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-heading);
+  font-size: 28px;
+  color: var(--ink-900);
+  cursor: pointer;
+}
+
+.stickers:focus-visible {
+  outline: 4px solid var(--olive-700);
+  outline-offset: 4px;
+}
+
+.lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.spot {
+  position: absolute;
+  translate: -50% -38%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.node {
+  width: clamp(72px, 9.4cqw, 112px);
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  font: inherit;
+  transition: transform 150ms ease-out;
+}
+
+.node:active {
+  transform: scale(0.95);
+}
+
+.node:focus-visible {
+  outline: 4px solid var(--olive-700);
+  outline-offset: 4px;
+}
+
+.node[data-state="done"] {
+  background: var(--olive-500);
+}
+
+.node[data-state="open"] {
+  width: clamp(88px, 11cqw, 132px);
+  background: var(--sun-400);
+  border: 8px solid var(--paper-50);
+  animation: invite 1.6s ease-in-out infinite;
+}
+
+.node[data-state="locked"] {
+  background: var(--sand-200);
+}
+
+.node[data-shake] {
+  animation: shake 0.4s ease-in-out;
+}
+
+.number {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 4.6cqw, 56px);
+  color: var(--ink-900);
+  line-height: 1;
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1.9cqw, 22px);
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+
+.companion {
+  position: absolute;
+  width: 17cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* الفقاعة عيسار الرفيق، زي K1 بفيجما */
+.bubble {
+  position: absolute;
+  top: 0;
+  right: 92%;
+  width: max-content;
+}
+
+.companionButton {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.companionButton:focus-visible {
+  outline: 4px solid var(--olive-700);
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+}
+
+@keyframes invite {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node { animation: none !important; }
+}
+
+/* زر الأهل: صغير بالزاوية التانية، عشان الطفل ما يضغطه بالغلط (وبعده في بوابة) */
+.parents {
+  position: absolute;
+  top: 4%;
+  inset-inline-end: 2.7%;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper-50) 85%, transparent);
+  cursor: pointer;
+}
+
+.parents:focus-visible {
+  outline: 4px solid var(--olive-700);
+  outline-offset: 4px;
+}

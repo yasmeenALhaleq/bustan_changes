@@ -1,0 +1,45 @@
+/*
+ * ألوان البستان: منسوخة من متغيرات Figma (مجموعة «بستان — ألوان مبدئية»).
+ * أي تعديل على لون يبدأ في Figma، ثم يُنسخ هنا بنفس الاسم.
+ */
+:root {
+  --olive-200: #c9d3a3;
+  --olive-500: #6b7f3a;
+  --olive-700: #4a5a26;
+  --earth-500: #a8753e;
+  --sand-200: #f1e4c8;
+  --sky-300: #9fd3e8;
+  --sun-400: #f5b841;
+  --ink-900: #2b2a26;
+  --paper-50: #fffbf2;
+  --berry-500: #db544a;
+  --berry-700: #b8382e;
+  --paper-0: #ffffff;
+
+  --zaid-fur: #ede3d6;
+  --zaid-fur-shade: #cdbfae;
+  --zaid-inner-ear: #f2b8a8;
+  --nor-coat: #c98a4b;
+  --nor-coat-shade: #a56c36;
+  --nor-belly: #f4e6cf;
+
+  --font-heading: "Baloo Bhaijaan 2", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-body: "Noto Sans Arabic", system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* أهداف اللمس للأطفال: 56px على الأقل */
+  --touch-min: 56px;
+  /* أزرار عالم الطفل أكبر: 72px */
+  --touch-kid: 72px;
+
+  --shadow-soft: 0 6px 0 rgb(168 117 62 / 0.28);
+}

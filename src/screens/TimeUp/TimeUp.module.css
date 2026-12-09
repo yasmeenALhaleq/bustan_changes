@@ -1,0 +1,81 @@
+.screen {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  /* زي K12 بفيجما: سما المسا من sky/300 لـ earth/500 */
+  background: linear-gradient(180deg, var(--sky-300), var(--earth-500));
+  color: var(--ink-900);
+}
+
+.day {
+  background: linear-gradient(180deg, var(--paper-50), var(--sand-200));
+  color: var(--ink-900);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 52px);
+}
+
+.lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--paper-50);
+  color: var(--ink-900);
+  font-family: var(--font-heading);
+  font-size: 28px;
+  box-shadow: var(--shadow-soft);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.bye,
+.ghost {
+  min-height: var(--touch-kid);
+  min-width: 220px;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+
+.bye {
+  background: var(--sun-400);
+  color: var(--ink-900);
+}
+
+.ghost {
+  background: var(--paper-50);
+  color: var(--ink-900);
+}
+
+.bye:focus-visible,
+.ghost:focus-visible {
+  outline: 4px solid var(--olive-700);
+  outline-offset: 4px;
+}
+
+.character {
+  width: min(30vw, 300px);
+  flex-shrink: 0;
+}

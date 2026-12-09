@@ -1,0 +1,289 @@
+/* واجهة الأهل: أهدى من عالم الطفل، نص أصغر، وتباين WCAG AA (AC-P5) */
+.screen {
+  min-height: 100dvh;
+  background: var(--sand-200);
+  color: var(--ink-900);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 88px;
+  padding: var(--space-3) var(--space-5);
+  background: var(--olive-700);
+  color: var(--paper-50);
+}
+
+.header h1 {
+  font-size: clamp(24px, 2.6vw, 30px);
+}
+
+.brand {
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+.headerStart {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.headerButton {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 2px solid color-mix(in srgb, var(--paper-50) 50%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper-50);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.body {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.card {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--paper-50);
+}
+
+.card h2 {
+  font-size: 22px;
+  margin-bottom: var(--space-3);
+}
+
+.primary,
+.secondary,
+.danger {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-5);
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  background: var(--olive-500);
+  color: var(--paper-50);
+}
+
+.primary:disabled {
+  background: color-mix(in srgb, var(--olive-500) 40%, var(--sand-200));
+  cursor: not-allowed;
+}
+
+.secondary {
+  border: 3px solid var(--olive-500);
+  background: var(--paper-50);
+  color: var(--olive-700);
+}
+
+.danger {
+  border: 0;
+  background: var(--berry-700);
+  color: var(--paper-50);
+}
+
+.danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.link {
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  color: var(--olive-700);
+  font: inherit;
+  font-size: 16px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.danger:focus-visible,
+.link:focus-visible,
+.headerButton:focus-visible,
+.chip:focus-visible,
+.input:focus-visible,
+.pick:focus-visible {
+  outline: 3px solid var(--ink-900);
+  outline-offset: 3px;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hint {
+  margin: var(--space-1) 0 0;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--ink-900) 75%, transparent);
+}
+
+.error {
+  margin: var(--space-1) 0 0;
+  font-size: 14px;
+  color: var(--berry-700);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--earth-500);
+  border-radius: var(--radius-md);
+  background: var(--paper-50);
+  font: inherit;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--berry-700);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip {
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--earth-500);
+  border-radius: 999px;
+  background: var(--paper-50);
+  color: var(--ink-900);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-checked="true"] {
+  border-color: var(--olive-500);
+  background: var(--olive-500);
+  color: var(--paper-50);
+}
+
+.field + .field {
+  margin-top: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* اختيار الرفيق: بطاقتين بصورة الشخصية */
+.picks {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 3px solid var(--sand-200);
+  border-radius: var(--radius-lg);
+  background: var(--paper-50);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  color: var(--ink-900);
+  cursor: pointer;
+}
+
+.pick[aria-checked="true"] {
+  border-color: var(--olive-500);
+  background: var(--olive-200);
+}
+
+.pickArt {
+  width: 64px;
+  height: 80px;
+  overflow: hidden;
+}
+
+/* نافذة فوق الشاشة (P5) وورقة جانبية (P8) */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgb(43 42 38 / 0.45);
+}
+
+.dialog {
+  width: min(560px, 100%);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--paper-50);
+}
+
+.dialog h2 {
+  font-size: 26px;
+  margin-bottom: var(--space-3);
+}
+
+.sheetScrim {
+  place-items: stretch;
+  justify-items: end;
+  padding: 0;
+}
+
+/* بالـ RTL الورقة بتطلع من اليمين، زي P8 بفيجما */
+.sheet {
+  justify-self: start;
+  width: min(520px, 100%);
+  height: 100%;
+  overflow: auto;
+  border-radius: 0;
+}
+
+.note {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--sun-400) 25%, var(--paper-50));
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    animation: slide 220ms ease-out;
+  }
+}
+
+@keyframes slide {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}

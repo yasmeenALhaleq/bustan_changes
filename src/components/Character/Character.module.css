@@ -1,0 +1,246 @@
+/*
+ * حركة الشخصيات بالـ CSS، على طبقات الـ SVG حسب أسمائها (data-part).
+ *
+ * الحالات (data-mood):
+ *   idle      تنفس، الراس بيطلع مع النفس، أذنين، رمش (ونور: ذيل)
+ *   happy     وجه الفرح + نطّة مع ضغط ومطّ + الأذنين بيتهزّوا
+ *   thinking  وجه التفكير + الإيد/الحافر عالدقن + ميلة خفيفة
+ * وفوق أي حالة: data-talking="true" بيحرّك التمّ (فتح وسكّر) وهزّة راس صغيرة.
+ *
+ * كل الوجوه موجودة بالـ SVG فوق بعض؛ هون منخفي اللي مش لازم.
+ */
+
+.frame {
+  --breath: 1s;
+  --blink: 3s;
+  --ease: cubic-bezier(0.42, 0, 0.58, 1);
+
+  width: min(100%, 360px);
+  aspect-ratio: 560 / 780;
+  margin-inline: auto;
+}
+
+.frame :global(svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* كل طبقة بتدور أو بتكبر حوالين حدودها هي، مش حوالين الصفحة */
+.frame :global([data-part]) {
+  transform-box: fill-box;
+}
+
+/* ===== تبديل الوجوه ===== */
+
+.frame :global(:is([data-part^="happy-"], [data-part^="think-"])) {
+  display: none;
+}
+
+.frame[data-mood="happy"] :global([data-part^="happy-"]),
+.frame[data-mood="thinking"] :global([data-part^="think-"]) {
+  display: inline;
+}
+
+.frame:is([data-mood="happy"], [data-mood="thinking"]) :global(:is([data-part="eyes"], [data-part="brows"], [data-part="mouth"], [data-part="smile"])) {
+  display: none;
+}
+
+/* بالتفكير الإيد طالعة عالدقن، فالإيد اللي تحت بتختفي */
+.frame[data-character="zaid"][data-mood="thinking"] :global([data-part="left-arm"]),
+.frame[data-character="nor"][data-mood="thinking"] :global([data-part="right-arm"]) {
+  display: none;
+}
+
+/* ===== النفس — زيد (عادي وتفكير) ===== */
+
+.frame[data-character="zaid"]:is([data-mood="idle"], [data-mood="thinking"]) :global([data-part="torso"]) {
+  transform-origin: 50% 100%;
+  animation: breathe var(--breath) var(--ease) infinite alternate;
+}
+
+.frame[data-character="zaid"]:is([data-mood="idle"], [data-mood="thinking"]) :global(:is([data-part="ears"], [data-part="head"], [data-part="eyes"], [data-part="brows"], [data-part="mouth"], [data-part="nose"], [data-part^="think-"])) {
+  animation: rise var(--breath) var(--ease) infinite alternate;
+}
+
+.frame[data-character="zaid"][data-mood="idle"] :global([data-part="folded-ear"]) {
+  /* أسفل الأذن، مكان ما بتلتقي بالراس */
+  transform-origin: 15% 100%;
+  animation: ear-sway var(--breath) var(--ease) infinite alternate;
+}
+
+/* ===== النفس — نور (عادي وتفكير) ===== */
+
+.frame[data-character="nor"]:is([data-mood="idle"], [data-mood="thinking"]) :global([data-part="body"]) {
+  transform-origin: 50% 100%;
+  animation: breathe var(--breath) var(--ease) infinite alternate;
+}
+
+/* كل اللي فوق البطن بيطلع مع النفس */
+.frame[data-character="nor"]:is([data-mood="idle"], [data-mood="thinking"]) :global(:is([data-part="neck"], [data-part="arms"], [data-part="pendant"], [data-part="horns"], [data-part="head"], [data-part="eyes"], [data-part="brows"], [data-part="nose"], [data-part="smile"], [data-part^="think-"])) {
+  animation: rise var(--breath) var(--ease) infinite alternate;
+}
+
+/* الأذنين بيطلعوا مع الراس وبيميلوا شوي من مكان ما بيلتقوا فيه */
+.frame[data-character="nor"]:is([data-mood="idle"], [data-mood="thinking"]) :global([data-part="left-ear"]) {
+  transform-origin: 100% 70%;
+  animation: ear-sway-left var(--breath) var(--ease) infinite alternate;
+}
+
+.frame[data-character="nor"]:is([data-mood="idle"], [data-mood="thinking"]) :global([data-part="right-ear"]) {
+  transform-origin: 0% 70%;
+  animation: ear-sway-right var(--breath) var(--ease) infinite alternate;
+}
+
+/* الذيل بيهزّ أسرع من النفس */
+.frame[data-character="nor"]:is([data-mood="idle"], [data-mood="happy"]) :global([data-part="tail"]) {
+  transform-origin: 0% 85%;
+  animation: tail-wag 0.5s var(--ease) infinite alternate;
+}
+
+/* ===== رمش ===== */
+
+.frame[data-mood="idle"] :global(:is([data-part="left-eye"], [data-part="right-eye"])) {
+  transform-origin: 50% 50%;
+  animation: blink var(--blink) linear infinite;
+}
+
+/* ===== happy ===== */
+
+.frame[data-mood="happy"] :global(svg) {
+  transform-origin: 50% 100%;
+  animation: hop 0.7s var(--ease) infinite;
+}
+
+.frame[data-character="zaid"][data-mood="happy"] :global([data-part="folded-ear"]) {
+  transform-origin: 15% 100%;
+  animation: ear-wiggle 0.35s var(--ease) infinite alternate;
+}
+
+.frame[data-character="zaid"][data-mood="happy"] :global([data-part="upright-ear"]) {
+  transform-origin: 70% 100%;
+  animation: ear-wiggle-small 0.35s var(--ease) infinite alternate;
+}
+
+.frame[data-character="nor"][data-mood="happy"] :global([data-part="left-ear"]) {
+  transform-origin: 100% 70%;
+  animation: ear-flap-left 0.35s var(--ease) infinite alternate;
+}
+
+.frame[data-character="nor"][data-mood="happy"] :global([data-part="right-ear"]) {
+  transform-origin: 0% 70%;
+  animation: ear-flap-right 0.35s var(--ease) infinite alternate;
+}
+
+/* ===== thinking ===== */
+
+/* ميلة بطيئة كإنه بيفكّر */
+.frame[data-mood="thinking"] :global(svg) {
+  transform-origin: 50% 100%;
+  animation: ponder 2.4s var(--ease) infinite alternate;
+}
+
+/* ===== بيحكي ===== */
+
+/* التمّ العادي بيختفي، والتمّ المفتوح بيفتح ويسكّر */
+.frame[data-talking="true"] :global(:is([data-part="mouth"], [data-part="smile"], [data-part="think-mouth"])) {
+  display: none;
+}
+
+.frame[data-talking="true"] :global([data-part="happy-mouth"]) {
+  display: inline;
+  transform-origin: 50% 0%;
+  animation: talk 0.18s linear infinite alternate !important;
+}
+
+.frame[data-talking="true"]:not([data-mood="happy"]) :global(svg) {
+  transform-origin: 50% 100%;
+  animation: nod 0.36s var(--ease) infinite alternate;
+}
+
+/* ===== keyframes ===== */
+
+@keyframes breathe {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(1.02); }
+}
+
+@keyframes rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+@keyframes ear-sway {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(6deg); }
+}
+
+@keyframes ear-sway-left {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-4px) rotate(-5deg); }
+}
+
+@keyframes ear-sway-right {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-4px) rotate(5deg); }
+}
+
+@keyframes tail-wag {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-10deg); }
+}
+
+@keyframes blink {
+  0%, 93% { transform: scaleY(1); }
+  96.5% { transform: scaleY(0.1); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.04, 0.94); }
+  50% { transform: translateY(-6%) scale(0.97, 1.04); }
+  80% { transform: translateY(0) scale(1.03, 0.97); }
+}
+
+@keyframes ear-wiggle {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(14deg); }
+}
+
+@keyframes ear-wiggle-small {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-5deg); }
+}
+
+@keyframes ear-flap-left {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-12deg); }
+}
+
+@keyframes ear-flap-right {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(12deg); }
+}
+
+@keyframes ponder {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-2.5deg); }
+}
+
+@keyframes talk {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes nod {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.5%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame :global(:is(svg, [data-part])) {
+    animation: none !important;
+  }
+}
