@@ -27,7 +27,7 @@ export type ColorWord = "red" | "green" | "yellow" | "blue" | "orange";
 export const COLOR_SWATCH: Record<ColorWord, string> = {
   red: "var(--berry-500)",
   green: "var(--olive-500)",
-  yellow: "var(--sun-400)",
+  yellow: "var(--yellow-500)",
   blue: "var(--sky-300)",
   orange: "var(--orange-500)",
 };
